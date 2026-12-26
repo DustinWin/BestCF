@@ -41,6 +41,7 @@ jobs:
           curl -fsSL https://api.hostmonit.com/get_optimization_ip --data-raw '{"key":"iDetkOys","type":"v6"}' | jq -r '.info[] | select(.line == "CM") | .ip' | awk '{print "["$0"]#CMCC-IPv6_CFYes_" NR}' >> ./bestcf/cmcc-ip.txt
           curl -fsSL "https://www.wetest.vip/api/cf2dns/get_cloudflare_ip?key=o1zrmHAF&type=v4" | jq -r '.info.CM[].ip' | awk '{print $0 "#CMCC-IPv4_WeTest_" NR}' >> ./bestcf/cmcc-ip.txt
           curl -fsSL "https://www.wetest.vip/api/cf2dns/get_cloudflare_ip?key=o1zrmHAF&type=v6" | jq -r '.info.CM[].ip' | awk '{print "["$0"]#CMCC-IPv6_WeTest_" NR}' >> ./bestcf/cmcc-ip.txt
+          curl -fsSL https://v2rayssr.com/cfip/ | grep -A1 'cfip-line-移动' | grep -oE '([0-9]{1,3}\.){3}[0-9]{1,3}' | sort -u | head -n 5 | awk '{print $0 "#CMCC-IPv4_V2RaySSR_" NR}' >> ./bestcf/cmcc-ip.txt
 
           # CUCC-IP
           curl -fsSL https://cf.090227.xyz/cu?ips=5 | sed 's/#.*//' | awk '{print $0 "#CUCC-IPv4_CMLiu_" NR}' > ./bestcf/cucc-ip.txt
@@ -49,6 +50,7 @@ jobs:
           curl -fsSL https://api.hostmonit.com/get_optimization_ip --data-raw '{"key":"iDetkOys","type":"v6"}' | jq -r '.info[] | select(.line == "CU") | .ip' | awk '{print "["$0"]#CUCC-IPv6_CFYes_" NR}' >> ./bestcf/cucc-ip.txt
           curl -fsSL "https://www.wetest.vip/api/cf2dns/get_cloudflare_ip?key=o1zrmHAF&type=v4" | jq -r '.info.CU[].ip' | awk '{print $0 "#CUCC-IPv4_WeTest_" NR}' >> ./bestcf/cucc-ip.txt
           curl -fsSL "https://www.wetest.vip/api/cf2dns/get_cloudflare_ip?key=o1zrmHAF&type=v6" | jq -r '.info.CU[].ip' | awk '{print "["$0"]#CUCC-IPv6_WeTest_" NR}' >> ./bestcf/cucc-ip.txt
+          curl -fsSL https://v2rayssr.com/cfip/ | grep -A1 'cfip-line-联通' | grep -oE '([0-9]{1,3}\.){3}[0-9]{1,3}' | sort -u | head -n 5 | awk '{print $0 "#CUCC-IPv4_V2RaySSR_" NR}' >> ./bestcf/cucc-ip.txt
 
           # CTCC-IP
           curl -fsSL https://cf.090227.xyz/ct?ips=5 | sed 's/#.*//' | awk '{print $0 "#CTCC-IPv4_CMLiu_" NR}' > ./bestcf/ctcc-ip.txt
@@ -57,12 +59,15 @@ jobs:
           curl -fsSL https://api.hostmonit.com/get_optimization_ip --data-raw '{"key":"iDetkOys","type":"v6"}' | jq -r '.info[] | select(.line == "CT") | .ip' | awk '{print "["$0"]#CTCC-IPv6_CFYes_" NR}' >> ./bestcf/ctcc-ip.txt
           curl -fsSL "https://www.wetest.vip/api/cf2dns/get_cloudflare_ip?key=o1zrmHAF&type=v4" | jq -r '.info.CT[].ip' | awk '{print $0 "#CTCC-IPv4_WeTest_" NR}' >> ./bestcf/ctcc-ip.txt
           curl -fsSL "https://www.wetest.vip/api/cf2dns/get_cloudflare_ip?key=o1zrmHAF&type=v6" | jq -r '.info.CT[].ip' | awk '{print "["$0"]#CTCC-IPv6_WeTest_" NR}' >> ./bestcf/ctcc-ip.txt
+          curl -fsSL https://v2rayssr.com/cfip/ | grep -A1 'cfip-line-电信' | grep -oE '([0-9]{1,3}\.){3}[0-9]{1,3}' | sort -u | head -n 5 | awk '{print $0 "#CTCC-IPv4_V2RaySSR_" NR}' >> ./bestcf/ctcc-ip.txt
 
           # CF-IP
           curl -fsSL https://vps789.com/openApi/cfIpTop20 | jq -r '.data.good[].ip' | grep -P '\d+\.\d+\.\d+\.\d+' | head -n 5 | awk '{print $0 "#CF-IPv4_VPS789_" NR}' > ./bestcf/bestcf-ip.txt
           curl -fsSL https://ipdb.api.030101.xyz/?type=bestcfv4 | head -n 5 | awk '{print $0 "#CF-IPv4_IPDB_" NR}' >> ./bestcf/bestcf-ip.txt
           curl -fsSL https://ipdb.api.030101.xyz/?type=bestcfv6 | head -n 5 | awk '{print "["$0"]#CF-IPv6_IPDB_" NR}' >> ./bestcf/bestcf-ip.txt
           curl -fsSL https://ip.164746.xyz/ipTop10.html | tr ',' '\n' | head -n 5 | awk '{print $0 "#CF-IPv4_CFSpeedTest_" NR}' >> ./bestcf/bestcf-ip.txt
+          curl -fsSL https://v2rayssr.com/cfip/ | grep -A1 'cfip-line-多线' | grep -oE '([0-9]{1,3}\.){3}[0-9]{1,3}' | sort -u | head -n 5 | awk '{print $0 "#CF-IPv4_V2RaySSR_" NR}' >> ./bestcf/bestcf-ip.txt
+          curl -fsSL https://v2rayssr.com/cfip/ | grep -A1 'cfip-ipv6-link' | grep -oE '([0-9A-Fa-f]{1,4}:){7}[0-9A-Fa-f]{1,4}' | sort -u | head -n 5 | awk '{print "["$0"]#CF-IPv6_V2RaySSR_" NR}' >> ./bestcf/bestcf-ip.txt
 
           # Proxy-IP
           curl -fsSL https://ipdb.api.030101.xyz/?type=bestproxy | head -n 5 | awk '{print $0 "#Proxy-IPv4_IPDB_" NR}' > ./bestcf/proxy-ip.txt
